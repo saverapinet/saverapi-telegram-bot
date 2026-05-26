@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Byte-compile (catch syntax/import errors)
+        run: |
+          python -m compileall -q bot
+      - name: Locale parity
+        run: |
+          python - <<'PY'
+          import json, sys
+          def flat(d, p=""):
+              for k, v in d.items():
+                  if isinstance(v, dict):
+                      yield from flat(v, p + k + ".")
+                  else:
+                      yield p + k
+          base = set(flat(json.load(open("bot/locales/uz/messages.json"))))
+          ok = True
+          for lc in ("ru", "en"):
+              other = set(flat(json.load(open(f"bot/locales/{lc}/messages.json"))))
+              missing = base - other
+              if missing:
+                  print(f"::error::Locale {lc} missing keys: {sorted(missing)}")
+                  ok = False
+          sys.exit(0 if ok else 1)
+          PY

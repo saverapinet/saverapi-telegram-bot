@@ -1,0 +1,125 @@
+{
+  "common": {
+    "back": "⬅️ Back",
+    "cancel": "❌ Cancel",
+    "next": "Next ➡️",
+    "prev": "⬅️ Prev",
+    "close": "✖️ Close",
+    "yes": "✅ Yes",
+    "no": "❌ No",
+    "ok": "✅ OK",
+    "loading": "⏳ Loading...",
+    "error": "❌ Something went wrong. Please try again.",
+    "not_found": "🤷 Nothing found.",
+    "too_many_requests": "⚠️ Too many requests. Slow down.",
+    "forbidden": "⛔ Access denied.",
+    "select_language": "🌐 Choose a language:",
+    "stats": "📊 Stats",
+    "users": "👥 Users",
+    "downloads": "📥 Downloads",
+    "page": "Page {page}/{pages}",
+    "unknown_command": "Unknown command. Use /help."
+  },
+  "language": {
+    "title": "🌐 Please choose a language:",
+    "changed": "✅ Language changed: <b>{name}</b>"
+  },
+  "start": {
+    "greeting": "👋 Hi <b>{name}</b>!\n\nI'm a downloader bot powered by <b>SaverAPI</b>.\n\n📥 Send me any link and I'll fetch it from:\n• YouTube (video & audio)\n• Instagram (post, reel, story, album)\n• TikTok, Twitter/X, Facebook, Pinterest, Likee, Reddit, Threads, Snapchat & more.\n\n🎵 /top — Shazam music charts\n⚙️ /lang — change language\nℹ️ /help — help",
+    "send_url": "🔗 Send a link..."
+  },
+  "help": {
+    "title": "ℹ️ <b>Help</b>",
+    "body": "Features:\n\n• <b>Download</b> — send any media link (YouTube, Instagram, TikTok, X, Facebook, etc.).\n• /top — Shazam top charts by country.\n• /lang — switch language.\n• /start — restart.\n\n🎬 For YouTube you'll get a format picker.\n🎵 In /top you can grab MP3 from YouTube by tap."
+  },
+  "subscription": {
+    "required": "📢 To use the bot, please subscribe to the channel(s):",
+    "check": "✅ Check",
+    "join": "➕ Subscribe",
+    "still_not": "⚠️ You are not subscribed yet. Subscribe and try again.",
+    "success": "✅ Thanks! Bot is fully unlocked."
+  },
+  "downloader": {
+    "processing": "⏳ Analysing link...",
+    "downloading": "⬇️ Downloading...",
+    "uploading": "📤 Uploading to Telegram...",
+    "no_url": "🔗 Please send a valid link.",
+    "unsupported": "❌ This link is not supported.",
+    "too_large": "⚠️ File is too big ({size}). Doesn't fit Telegram's limit.",
+    "api_error": "❌ Server didn't respond or the link is invalid.",
+    "success_caption": "✅ <b>{title}</b>\n👤 {author}\n🌐 {hosting}",
+    "instagram_album": "📸 Album: {n} items",
+    "select_youtube_format": "🎬 <b>{title}</b>\n👤 {author}\n⏱ {duration}\n\nPick a format:",
+    "youtube_audio": "🎧 Audio (MP3)",
+    "downloaded_via": "via @{bot}"
+  },
+  "top": {
+    "title": "🎵 <b>Shazam Top:</b> {country}",
+    "choose_country": "🌍 Select a country:",
+    "download_mp3": "🎧 MP3",
+    "song_row": "<b>{pos}.</b> {title} — <i>{artist}</i>",
+    "searching_youtube": "🔎 Searching YouTube...",
+    "not_found_yt": "❌ Not found on YouTube."
+  },
+  "admin": {
+    "panel_title": "🛠 <b>Admin panel</b>",
+    "no_access": "⛔ You're not an admin.",
+    "menu": {
+      "stats": "📊 Stats",
+      "users": "👥 Users",
+      "channels": "📢 Required channels",
+      "broadcast": "📣 Broadcast",
+      "settings": "⚙️ Settings",
+      "back": "⬅️ Back"
+    },
+    "stats": {
+      "title": "📊 <b>Bot stats</b>",
+      "users": "👥 <b>Users</b>\n• Total: <b>{total}</b>\n• New (hour): <b>{hour}</b>\n• New (day): <b>{day}</b>\n• New (week): <b>{week}</b>\n• New (month): <b>{month}</b>\n• Active (hour): <b>{active_hour}</b>\n• Active (day): <b>{active_day}</b>\n• Active (month): <b>{active_month}</b>",
+      "downloads": "📥 <b>Downloads</b>\n• Total: <b>{total}</b>\n• Hour: <b>{hour}</b>\n• Day: <b>{day}</b>\n• Week: <b>{week}</b>\n• Month: <b>{month}</b>",
+      "hostings": "🌐 <b>Sources (30d)</b>\n{rows}",
+      "refresh": "🔄 Refresh"
+    },
+    "users": {
+      "title": "👥 <b>Users</b> ({total})",
+      "search": "🔎 Search",
+      "ask_query": "🔎 Send username, name or ID:",
+      "not_found": "User not found.",
+      "ban": "🚫 Ban",
+      "unban": "✅ Unban",
+      "make_admin": "👑 Make admin",
+      "remove_admin": "🧹 Remove admin",
+      "info": "ID: <code>{tg_id}</code>\nUsername: @{username}\nName: {first_name} {last_name}\nLang: {lang}\nAdmin: {is_admin}\nBanned: {is_banned}\nJoined: {created}\nLast active: {last}"
+    },
+    "channels": {
+      "title": "📢 <b>Required channels</b>",
+      "empty": "No channels yet.",
+      "add": "➕ Add",
+      "ask_input": "Send channel username (@channel) or ID.\nBot must be admin in that channel.",
+      "added": "✅ Channel added: {title}",
+      "remove": "🗑 Remove",
+      "toggle": "🔁 Toggle",
+      "row": "{idx}. {title} — {status}",
+      "status_on": "✅ active",
+      "status_off": "⏸ paused",
+      "bot_not_admin": "❌ Bot is not admin or channel not found."
+    },
+    "broadcast": {
+      "ask_message": "📣 Send the broadcast message (text, photo, video, audio, document — any type).\n\nForwarded or original — both work.",
+      "confirm": "The message will be sent to <b>{total}</b> users. Confirm?",
+      "send": "🚀 Send",
+      "started": "🚀 Broadcast started...",
+      "progress": "📨 {done}/{total} (✅ {ok} | ❌ {fail})",
+      "finished": "✅ <b>Done</b>\nTotal: {total}\n✅ Success: {ok}\n❌ Failed: {fail}\n⏱ Time: {sec}s"
+    },
+    "settings": {
+      "title": "⚙️ <b>Settings</b>",
+      "sub_required": "Required subscription: {state}",
+      "on": "enabled",
+      "off": "disabled",
+      "toggle_sub": "🔁 Toggle subscription"
+    }
+  },
+  "errors": {
+    "banned": "🚫 You are banned from this bot."
+  }
+}

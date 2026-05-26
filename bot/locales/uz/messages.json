@@ -1,0 +1,125 @@
+{
+  "common": {
+    "back": "⬅️ Orqaga",
+    "cancel": "❌ Bekor qilish",
+    "next": "Keyingi ➡️",
+    "prev": "⬅️ Oldingi",
+    "close": "✖️ Yopish",
+    "yes": "✅ Ha",
+    "no": "❌ Yo'q",
+    "ok": "✅ OK",
+    "loading": "⏳ Yuklanmoqda...",
+    "error": "❌ Xatolik yuz berdi. Iltimos qayta urinib ko'ring.",
+    "not_found": "🤷 Hech narsa topilmadi.",
+    "too_many_requests": "⚠️ Juda tez-tez yubormoqdasiz. Bir oz kuting.",
+    "forbidden": "⛔ Sizga ruxsat yo'q.",
+    "select_language": "🌐 Tilni tanlang:",
+    "stats": "📊 Statistika",
+    "users": "👥 Foydalanuvchilar",
+    "downloads": "📥 Yuklab olishlar",
+    "page": "Sahifa {page}/{pages}",
+    "unknown_command": "Buyruq tushunarsiz. /help orqali yordam oling."
+  },
+  "language": {
+    "title": "🌐 Iltimos, tilni tanlang:",
+    "changed": "✅ Til o'zgartirildi: <b>{name}</b>"
+  },
+  "start": {
+    "greeting": "👋 Salom, <b>{name}</b>!\n\nMen — <b>SaverAPI</b> asosida ishlovchi yuklab olish botiman.\n\n📥 Yuborilgan havoladan menga:\n• YouTube (video va audio)\n• Instagram (post, reel, story, album)\n• TikTok, Twitter/X, Facebook, Pinterest, Likee, Reddit, Threads, Snapchat va boshqalarni\nyuklab beraman.\n\n🎵 /top — Shazam musiqa chartlari\n⚙️ /lang — tilni o'zgartirish\nℹ️ /help — yordam",
+    "send_url": "🔗 Havolani yuboring..."
+  },
+  "help": {
+    "title": "ℹ️ <b>Yordam</b>",
+    "body": "Quyidagi imkoniyatlar mavjud:\n\n• <b>Yuklab olish</b> — istalgan media havolani yuboring (YouTube, Instagram, TikTok, X, Facebook va boshqalar).\n• /top — mamlakatlar bo'yicha Shazam top chart.\n• /lang — tilni o'zgartirish.\n• /start — qayta boshlash.\n\n🎬 YouTube havola yuborganda format tanlash menyusi chiqadi.\n🎵 /top — chart musiqalarini bosib YouTube'dan MP3 olish mumkin."
+  },
+  "subscription": {
+    "required": "📢 Botdan foydalanish uchun quyidagi kanal(lar)ga obuna bo'ling:",
+    "check": "✅ Tekshirish",
+    "join": "➕ Obuna bo'lish",
+    "still_not": "⚠️ Hali ham obuna bo'lmagansiz. Iltimos, barchasiga obuna bo'ling va qayta tekshiring.",
+    "success": "✅ Rahmat! Endi botdan to'liq foydalanishingiz mumkin."
+  },
+  "downloader": {
+    "processing": "⏳ Havola tahlil qilinmoqda...",
+    "downloading": "⬇️ Yuklab olinmoqda...",
+    "uploading": "📤 Telegram'ga yuborilmoqda...",
+    "no_url": "🔗 Iltimos, to'g'ri havola yuboring.",
+    "unsupported": "❌ Bu havola qo'llab-quvvatlanmaydi.",
+    "too_large": "⚠️ Fayl hajmi juda katta ({size}). Telegram limitiga sig'maydi.",
+    "api_error": "❌ Server javob bermayapti yoki havola noto'g'ri.",
+    "success_caption": "✅ <b>{title}</b>\n👤 {author}\n🌐 {hosting}",
+    "instagram_album": "📸 Album: {n} ta media",
+    "select_youtube_format": "🎬 <b>{title}</b>\n👤 {author}\n⏱ {duration}\n\nFormatni tanlang:",
+    "youtube_audio": "🎧 Audio (MP3)",
+    "downloaded_via": "via @{bot}"
+  },
+  "top": {
+    "title": "🎵 <b>Shazam Top:</b> {country}",
+    "choose_country": "🌍 Mamlakatni tanlang:",
+    "download_mp3": "🎧 MP3",
+    "song_row": "<b>{pos}.</b> {title} — <i>{artist}</i>",
+    "searching_youtube": "🔎 YouTube'dan qidirilmoqda...",
+    "not_found_yt": "❌ YouTube'dan topilmadi."
+  },
+  "admin": {
+    "panel_title": "🛠 <b>Admin panel</b>",
+    "no_access": "⛔ Sizda admin huquqi yo'q.",
+    "menu": {
+      "stats": "📊 Statistika",
+      "users": "👥 Foydalanuvchilar",
+      "channels": "📢 Majburiy kanallar",
+      "broadcast": "📣 Xabar yuborish",
+      "settings": "⚙️ Sozlamalar",
+      "back": "⬅️ Orqaga"
+    },
+    "stats": {
+      "title": "📊 <b>Bot statistikasi</b>",
+      "users": "👥 <b>Foydalanuvchilar</b>\n• Jami: <b>{total}</b>\n• Soatda yangi: <b>{hour}</b>\n• Kunda yangi: <b>{day}</b>\n• Haftada yangi: <b>{week}</b>\n• Oyda yangi: <b>{month}</b>\n• Faol (soat): <b>{active_hour}</b>\n• Faol (kun): <b>{active_day}</b>\n• Faol (oy): <b>{active_month}</b>",
+      "downloads": "📥 <b>Yuklab olishlar</b>\n• Jami: <b>{total}</b>\n• Soatda: <b>{hour}</b>\n• Kunda: <b>{day}</b>\n• Haftada: <b>{week}</b>\n• Oyda: <b>{month}</b>",
+      "hostings": "🌐 <b>Tarmoqlar (30 kun)</b>\n{rows}",
+      "refresh": "🔄 Yangilash"
+    },
+    "users": {
+      "title": "👥 <b>Foydalanuvchilar</b> ({total})",
+      "search": "🔎 Qidirish",
+      "ask_query": "🔎 Username, ism yoki ID yuboring:",
+      "not_found": "Foydalanuvchi topilmadi.",
+      "ban": "🚫 Ban",
+      "unban": "✅ Unban",
+      "make_admin": "👑 Admin qilish",
+      "remove_admin": "🧹 Admin'dan olish",
+      "info": "ID: <code>{tg_id}</code>\nUsername: @{username}\nIsm: {first_name} {last_name}\nTil: {lang}\nAdmin: {is_admin}\nBan: {is_banned}\nQo'shilgan: {created}\nOxirgi aktivlik: {last}"
+    },
+    "channels": {
+      "title": "📢 <b>Majburiy kanallar</b>",
+      "empty": "Hech qanday kanal qo'shilmagan.",
+      "add": "➕ Qo'shish",
+      "ask_input": "Kanal username (@channel) yoki ID yuboring.\nBot kanalda admin bo'lishi shart.",
+      "added": "✅ Kanal qo'shildi: {title}",
+      "remove": "🗑 O'chirish",
+      "toggle": "🔁 Holat",
+      "row": "{idx}. {title} — {status}",
+      "status_on": "✅ aktiv",
+      "status_off": "⏸ to'xtatilgan",
+      "bot_not_admin": "❌ Bot bu kanalda admin emas yoki kanal topilmadi."
+    },
+    "broadcast": {
+      "ask_message": "📣 Yuboriladigan xabarni jo'nating (matn, foto, video, audio, hujjat — istalgan turdagi).\n\nForward ham, oddiy ham bo'ladi.",
+      "confirm": "Quyidagi xabar <b>{total}</b> foydalanuvchiga yuboriladi. Tasdiqlaysizmi?",
+      "send": "🚀 Yuborish",
+      "started": "🚀 Yuborish boshlandi...",
+      "progress": "📨 {done}/{total} (✅ {ok} | ❌ {fail})",
+      "finished": "✅ <b>Tugadi</b>\nJami: {total}\n✅ Muvaffaqiyatli: {ok}\n❌ Xatolik: {fail}\n⏱ Vaqt: {sec}s"
+    },
+    "settings": {
+      "title": "⚙️ <b>Sozlamalar</b>",
+      "sub_required": "Majburiy obuna: {state}",
+      "on": "yoqilgan",
+      "off": "o'chirilgan",
+      "toggle_sub": "🔁 Obunani o'zgartirish"
+    }
+  },
+  "errors": {
+    "banned": "🚫 Siz bot foydalanishdan cheklangansiz."
+  }
+}

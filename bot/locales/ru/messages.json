@@ -1,0 +1,125 @@
+{
+  "common": {
+    "back": "⬅️ Назад",
+    "cancel": "❌ Отмена",
+    "next": "Далее ➡️",
+    "prev": "⬅️ Назад",
+    "close": "✖️ Закрыть",
+    "yes": "✅ Да",
+    "no": "❌ Нет",
+    "ok": "✅ OK",
+    "loading": "⏳ Загружается...",
+    "error": "❌ Произошла ошибка. Попробуйте ещё раз.",
+    "not_found": "🤷 Ничего не найдено.",
+    "too_many_requests": "⚠️ Слишком частые запросы. Подождите немного.",
+    "forbidden": "⛔ У вас нет доступа.",
+    "select_language": "🌐 Выберите язык:",
+    "stats": "📊 Статистика",
+    "users": "👥 Пользователи",
+    "downloads": "📥 Загрузки",
+    "page": "Стр. {page}/{pages}",
+    "unknown_command": "Команда непонятна. /help для помощи."
+  },
+  "language": {
+    "title": "🌐 Выберите язык:",
+    "changed": "✅ Язык изменён: <b>{name}</b>"
+  },
+  "start": {
+    "greeting": "👋 Привет, <b>{name}</b>!\n\nЯ — бот-загрузчик на основе <b>SaverAPI</b>.\n\n📥 Пришлите ссылку — я скачаю с:\n• YouTube (видео и аудио)\n• Instagram (пост, reel, story, альбом)\n• TikTok, Twitter/X, Facebook, Pinterest, Likee, Reddit, Threads, Snapchat и др.\n\n🎵 /top — чарты Shazam\n⚙️ /lang — сменить язык\nℹ️ /help — помощь",
+    "send_url": "🔗 Пришлите ссылку..."
+  },
+  "help": {
+    "title": "ℹ️ <b>Помощь</b>",
+    "body": "Возможности:\n\n• <b>Загрузка</b> — пришлите любую ссылку на медиа (YouTube, Instagram, TikTok, X, Facebook и др.).\n• /top — топ-чарты Shazam по странам.\n• /lang — сменить язык.\n• /start — заново.\n\n🎬 Для YouTube появится меню выбора формата.\n🎵 В /top можно скачать MP3 с YouTube по клику."
+  },
+  "subscription": {
+    "required": "📢 Чтобы пользоваться ботом, подпишитесь на канал(ы):",
+    "check": "✅ Проверить",
+    "join": "➕ Подписаться",
+    "still_not": "⚠️ Вы ещё не подписаны на все каналы. Подпишитесь и проверьте снова.",
+    "success": "✅ Спасибо! Теперь бот доступен полностью."
+  },
+  "downloader": {
+    "processing": "⏳ Анализирую ссылку...",
+    "downloading": "⬇️ Скачиваю...",
+    "uploading": "📤 Отправляю в Telegram...",
+    "no_url": "🔗 Пришлите корректную ссылку.",
+    "unsupported": "❌ Эта ссылка не поддерживается.",
+    "too_large": "⚠️ Файл слишком большой ({size}). Не помещается в лимит Telegram.",
+    "api_error": "❌ Сервер не отвечает или ссылка некорректна.",
+    "success_caption": "✅ <b>{title}</b>\n👤 {author}\n🌐 {hosting}",
+    "instagram_album": "📸 Альбом: {n} медиа",
+    "select_youtube_format": "🎬 <b>{title}</b>\n👤 {author}\n⏱ {duration}\n\nВыберите формат:",
+    "youtube_audio": "🎧 Аудио (MP3)",
+    "downloaded_via": "via @{bot}"
+  },
+  "top": {
+    "title": "🎵 <b>Shazam Top:</b> {country}",
+    "choose_country": "🌍 Выберите страну:",
+    "download_mp3": "🎧 MP3",
+    "song_row": "<b>{pos}.</b> {title} — <i>{artist}</i>",
+    "searching_youtube": "🔎 Ищу на YouTube...",
+    "not_found_yt": "❌ На YouTube не найдено."
+  },
+  "admin": {
+    "panel_title": "🛠 <b>Админ-панель</b>",
+    "no_access": "⛔ Нет прав администратора.",
+    "menu": {
+      "stats": "📊 Статистика",
+      "users": "👥 Пользователи",
+      "channels": "📢 Обязательные каналы",
+      "broadcast": "📣 Рассылка",
+      "settings": "⚙️ Настройки",
+      "back": "⬅️ Назад"
+    },
+    "stats": {
+      "title": "📊 <b>Статистика бота</b>",
+      "users": "👥 <b>Пользователи</b>\n• Всего: <b>{total}</b>\n• За час: <b>{hour}</b>\n• За день: <b>{day}</b>\n• За неделю: <b>{week}</b>\n• За месяц: <b>{month}</b>\n• Актив (час): <b>{active_hour}</b>\n• Актив (день): <b>{active_day}</b>\n• Актив (месяц): <b>{active_month}</b>",
+      "downloads": "📥 <b>Загрузки</b>\n• Всего: <b>{total}</b>\n• За час: <b>{hour}</b>\n• За день: <b>{day}</b>\n• За неделю: <b>{week}</b>\n• За месяц: <b>{month}</b>",
+      "hostings": "🌐 <b>Источники (30 дн)</b>\n{rows}",
+      "refresh": "🔄 Обновить"
+    },
+    "users": {
+      "title": "👥 <b>Пользователи</b> ({total})",
+      "search": "🔎 Поиск",
+      "ask_query": "🔎 Пришлите username, имя или ID:",
+      "not_found": "Пользователь не найден.",
+      "ban": "🚫 Бан",
+      "unban": "✅ Разбан",
+      "make_admin": "👑 Сделать админом",
+      "remove_admin": "🧹 Убрать админа",
+      "info": "ID: <code>{tg_id}</code>\nUsername: @{username}\nИмя: {first_name} {last_name}\nЯзык: {lang}\nАдмин: {is_admin}\nБан: {is_banned}\nДата: {created}\nПоследняя активность: {last}"
+    },
+    "channels": {
+      "title": "📢 <b>Обязательные каналы</b>",
+      "empty": "Каналы не добавлены.",
+      "add": "➕ Добавить",
+      "ask_input": "Пришлите username канала (@channel) или ID.\nБот должен быть админом канала.",
+      "added": "✅ Канал добавлен: {title}",
+      "remove": "🗑 Удалить",
+      "toggle": "🔁 Статус",
+      "row": "{idx}. {title} — {status}",
+      "status_on": "✅ активен",
+      "status_off": "⏸ выключен",
+      "bot_not_admin": "❌ Бот не админ канала или канал не найден."
+    },
+    "broadcast": {
+      "ask_message": "📣 Пришлите сообщение для рассылки (текст, фото, видео, аудио, документ — любой тип).\n\nМожно как пересланное, так и обычное.",
+      "confirm": "Сообщение будет отправлено <b>{total}</b> пользователям. Подтвердить?",
+      "send": "🚀 Отправить",
+      "started": "🚀 Рассылка началась...",
+      "progress": "📨 {done}/{total} (✅ {ok} | ❌ {fail})",
+      "finished": "✅ <b>Готово</b>\nВсего: {total}\n✅ Успешно: {ok}\n❌ Ошибка: {fail}\n⏱ Время: {sec}с"
+    },
+    "settings": {
+      "title": "⚙️ <b>Настройки</b>",
+      "sub_required": "Обязательная подписка: {state}",
+      "on": "включена",
+      "off": "выключена",
+      "toggle_sub": "🔁 Переключить подписку"
+    }
+  },
+  "errors": {
+    "banned": "🚫 Вы заблокированы в боте."
+  }
+}
