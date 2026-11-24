@@ -1,97 +1,115 @@
-"""saverapi.net uchun async klient."""
+"""saverapi.net klienti — rasmiy `saverapi-client` SDK ustidagi yupqa qatlam.
+
+SDK: https://pypi.org/project/saverapi-client/ (qayta urinish, xato sinflari va
+timeout'lar shu yerda hal qilinadi).
+"""
 from __future__ import annotations
 
 import asyncio
 from typing import Any
 
-import aiohttp
 from loguru import logger
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from saverapi import AsyncSaverAPI, SaverAPIError
 
 from bot.config import settings
 
+__all__ = ["SaverAPI", "SaverAPIError", "TELEGRAM_FORMATS", "api_root", "normalize_bot_username"]
 
-class SaverAPIError(Exception):
-    pass
+#: `/youtube-telegram-base` qabul qiladigan formatlar.
+TELEGRAM_FORMATS = frozenset({"1080", "720", "480", "360", "240", "144", "mp3"})
+
+
+def api_root(base_url: str) -> str:
+    """`https://saverapi.net` -> `https://saverapi.net/api` (ikkalasi ham qabul qilinadi)."""
+    base = base_url.rstrip("/")
+    return base if base.endswith("/api") else f"{base}/api"
+
+
+def normalize_bot_username(username: str) -> str:
+    """`mybot` / `@mybot` -> `@mybot`; bo'sh bo'lsa bo'sh qaytadi."""
+    name = (username or "").strip().lstrip("@")
+    return f"@{name}" if name else ""
 
 
 class SaverAPI:
-    """Singleton uslubidagi yengil klient.
+    """Bot uchun kerakli endpointlar.
 
-    Endpointlar:
-      • /api/youtube-info-v2?url=...
-      • /api/youtube-api?url=...&farmat=720|480|360|240|144|mp3|1080
-      • /api/all-in-one-downloader-api?url=... — Instagram, TikTok, X, FB va boshqalar
-      • /api/shazam-music-top?country=us
+    • youtube_info      — /youtube-info-v2
+    • youtube_download  — /youtube-api (1080|720|480|360|240|144|mp3)
+    • youtube_file_id   — /youtube-telegram-base: bot uchun tayyor Telegram file_id
+    • universal         — /all-in-one-downloader-api (Instagram, TikTok, X, FB …)
+    • shazam_top        — /shazam-music-top
     """
 
-    def __init__(self, base_url: str | None = None, api_key: str | None = None) -> None:
-        self.base_url = (base_url or settings.saverapi_base_url).rstrip("/")
-        self.api_key = api_key or settings.saverapi_key
-        self._session: aiohttp.ClientSession | None = None
-        self._lock = asyncio.Lock()
-
-    async def session(self) -> aiohttp.ClientSession:
-        if self._session is None or self._session.closed:
-            async with self._lock:
-                if self._session is None or self._session.closed:
-                    timeout = aiohttp.ClientTimeout(total=120, connect=15)
-                    self._session = aiohttp.ClientSession(
-                        timeout=timeout,
-                        headers={
-                            "x-api-key": self.api_key,
-                            "Content-Type": "application/json",
-                            "User-Agent": "SaverBot/1.0 (+aiogram)",
-                        },
-                    )
-        return self._session
+    def __init__(self, base_url: str | None = None, api_key: str | None = None, client: Any = None) -> None:
+        self._client = client or AsyncSaverAPI(
+            api_key=api_key or settings.saverapi_key,
+            base_url=api_root(base_url or settings.saverapi_base_url),
+            timeout=120,
+            max_retries=2,
+        )
 
     async def close(self) -> None:
-        if self._session and not self._session.closed:
-            await self._session.close()
-
-    @retry(
-        retry=retry_if_exception_type((aiohttp.ClientError, asyncio.TimeoutError)),
-        stop=stop_after_attempt(3),
-        wait=wait_exponential(multiplier=1, min=1, max=6),
-        reraise=True,
-    )
-    async def _get(self, path: str, params: dict[str, Any]) -> dict[str, Any]:
-        sess = await self.session()
-        url = f"{self.base_url}{path}"
-        logger.debug("GET {} {}", url, params)
-        async with sess.get(url, params=params) as resp:
-            try:
-                data = await resp.json(content_type=None)
-            except Exception as exc:  # noqa: BLE001
-                raise SaverAPIError(f"Invalid JSON from API ({resp.status})") from exc
-            if resp.status >= 500:
-                raise aiohttp.ClientResponseError(
-                    request_info=resp.request_info,
-                    history=resp.history,
-                    status=resp.status,
-                    message=str(data)[:200],
-                )
-            if resp.status >= 400:
-                raise SaverAPIError(f"API {resp.status}: {data}")
-            return data
+        await self._client.aclose()
 
     # ---------------- YouTube ----------------
 
     async def youtube_info(self, url: str) -> dict[str, Any]:
-        return await self._get("/api/youtube-info-v2", {"url": url})
+        return await self._client.youtube_info(url)
 
     async def youtube_download(self, url: str, fmt: str) -> dict[str, Any]:
         """fmt: 1080|720|480|360|240|144|mp3."""
-        return await self._get("/api/youtube-api", {"url": url, "farmat": fmt})
+        return await self._client.youtube(url, fmt)
+
+    async def youtube_file_id(
+        self,
+        url: str,
+        fmt: str,
+        bot_username: str,
+        max_wait: float = 120,
+    ) -> dict[str, Any] | None:
+        """Shu bot uchun tayyor Telegram `file_id` ni oladi.
+
+        Javob `status=processing` bo'lsa, `retry_after` soniyadan keyin qayta
+        so'raydi — jami `max_wait` soniyagacha. `file_id` kelmasa (xato, vaqt
+        tugadi, format qo'llanmaydi) `None` qaytaradi: chaqiruvchi oddiy
+        yuklab-qayta-yuklash yo'liga o'tadi.
+        """
+        bot_username = normalize_bot_username(bot_username)
+        if not bot_username or fmt not in TELEGRAM_FORMATS:
+            return None
+
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + max_wait
+        while True:
+            try:
+                data = await self._client.youtube_telegram(url, fmt, bot_username)
+            except SaverAPIError as e:
+                logger.warning("youtube_telegram failed ({}): {}", getattr(e, "status_code", "?"), e)
+                return None
+
+            if data.get("file_id"):
+                return data
+            if data.get("status") != "processing":
+                logger.warning("youtube_telegram: no file_id in response (status={})", data.get("status"))
+                return None
+
+            try:
+                delay = max(1.0, float(data.get("retry_after") or 5))
+            except (TypeError, ValueError):
+                delay = 5.0
+            if loop.time() + delay > deadline:
+                logger.info("youtube_telegram: still processing after {}s, falling back", max_wait)
+                return None
+            await asyncio.sleep(delay)
 
     # ---------------- Universal ----------------
 
     async def universal(self, url: str) -> dict[str, Any]:
         """TikTok, Instagram, Twitter/X, Facebook, va boshqalar."""
-        return await self._get("/api/all-in-one-downloader-api", {"url": url})
+        return await self._client.download(url)
 
     # ---------------- Shazam ----------------
 
     async def shazam_top(self, country: str = "us") -> dict[str, Any]:
-        return await self._get("/api/shazam-music-top", {"country": country})
+        return await self._client.shazam_top(country)

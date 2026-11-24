@@ -77,13 +77,15 @@ Open `.env` and fill in the required keys (next section).
 | Key | Required | Description |
 |---|---|---|
 | `BOT_TOKEN` | ✅ | Token from BotFather |
-| `BOT_USERNAME` | ◯ | Without `@`. Used in caption "via @yourbot" |
+| `BOT_USERNAME` | ◯ | Without `@`. Used in caption "via @yourbot" and required for `file_id` delivery |
 | `USE_LOCAL_API` | ◯ | `true` to enable the local Bot API (2 GB) |
 | `LOCAL_API_URL` | ◯ | e.g. `http://127.0.0.1:8081` |
 | `LOCAL_API_FILES_DIR` | ◯ | Where local API stores files |
 | `ADMIN_IDS` | ✅ | Comma-separated Telegram IDs of bootstrap admins |
 | `SAVERAPI_BASE_URL` | ◯ | Default `https://saverapi.net` |
 | `SAVERAPI_KEY` | ✅ | Your API key from saverapi.net |
+| `YOUTUBE_FILE_ID` | ◯ | `true` (default): send YouTube via a ready Telegram `file_id` — no download/re-upload. Needs `BOT_USERNAME`. `false`: classic download-and-upload |
+| `YOUTUBE_FILE_ID_WAIT` | ◯ | Seconds to wait for a `file_id` before falling back to the classic path (default `120`) |
 | `POSTGRES_*` | ✅ | DB connection |
 | `REDIS_*` | ✅ | Redis connection |
 | `DEFAULT_LANGUAGE` | ◯ | `uz` / `ru` / `en` (default `uz`) |

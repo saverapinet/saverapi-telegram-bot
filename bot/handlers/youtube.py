@@ -1,11 +1,14 @@
 """YouTube havolasini qayta ishlash: info ko'rsatish + format tugmalari + yuklash."""
 from __future__ import annotations
 
+import json
 import re
+
 from aiogram import F, Router
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import CallbackQuery, FSInputFile, Message
 from loguru import logger
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from bot.config import settings
@@ -30,6 +33,104 @@ VIDEO_ID_RE = re.compile(
 def _extract_video_id(url: str) -> str | None:
     m = VIDEO_ID_RE.search(url)
     return m.group(1) if m else None
+
+
+FILE_ID_TTL = 30 * 24 * 3600  # file_id o'zgarmaydi; TTL faqat Redis hajmini cheklash uchun
+
+
+def _file_id_key(video_id: str, fmt: str) -> str:
+    return f"yt:file_id:{settings.bot_username.lstrip('@').lower()}:{video_id}:{fmt}"
+
+
+async def _cached_file_id(redis: Redis, video_id: str, fmt: str) -> dict | None:
+    try:
+        raw = await redis.get(_file_id_key(video_id, fmt))
+        return json.loads(raw) if raw else None
+    except Exception as e:  # noqa: BLE001
+        logger.warning("file_id cache read failed: {}", e)
+        return None
+
+
+async def _remember_file_id(redis: Redis, video_id: str, fmt: str, data: dict) -> None:
+    keep = {k: data.get(k) for k in ("file_id", "media_type", "title", "author", "size", "width", "height", "duration")}
+    try:
+        await redis.set(_file_id_key(video_id, fmt), json.dumps(keep), ex=FILE_ID_TTL)
+    except Exception as e:  # noqa: BLE001
+        logger.warning("file_id cache write failed: {}", e)
+
+
+async def _forget_file_id(redis: Redis, video_id: str, fmt: str) -> None:
+    try:
+        await redis.delete(_file_id_key(video_id, fmt))
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _caption(lang: str, title: str, author: str) -> str:
+    caption = i18n.t(
+        lang,
+        "downloader.success_caption",
+        title=safe_html(truncate(title, 120)),
+        author=safe_html(author),
+        hosting="YouTube",
+    )
+    if settings.bot_username:
+        caption += f"\n<i>{i18n.t(lang, 'downloader.downloaded_via', bot=settings.bot_username)}</i>"
+    return caption
+
+
+async def _send_file_id(message: Message, data: dict, fmt: str, lang: str) -> None:
+    """Tayyor file_id ni yuboradi (hech narsa yuklanmaydi)."""
+    title = data.get("title") or "—"
+    author = data.get("author") or "—"
+    caption = _caption(lang, title, author)
+    is_audio = (data.get("media_type") or ("audio" if fmt == "mp3" else "video")) == "audio"
+    if is_audio:
+        await message.answer_audio(
+            audio=data["file_id"],
+            title=truncate(title, 60),
+            performer=truncate(author, 60),
+            caption=caption,
+        )
+    else:
+        await message.answer_video(video=data["file_id"], caption=caption, supports_streaming=True)
+
+
+async def _try_file_id(
+    message: Message,
+    saverapi: SaverAPI,
+    redis: Redis,
+    url: str,
+    video_id: str,
+    fmt: str,
+    lang: str,
+) -> dict | None:
+    """file_id yo'li: avval Redis, keyin API. Muvaffaqiyatda javob ma'lumotini, aks holda None qaytaradi."""
+    if not (settings.youtube_file_id and settings.bot_username):
+        return None
+
+    cached = await _cached_file_id(redis, video_id, fmt)
+    if cached and cached.get("file_id"):
+        try:
+            await _send_file_id(message, cached, fmt, lang)
+            return cached
+        except TelegramBadRequest as e:
+            # file_id eskirgan yoki boshqa botga tegishli — keshdan o'chirib, API'dan qayta so'raymiz
+            logger.warning("cached file_id rejected: {}", e)
+            await _forget_file_id(redis, video_id, fmt)
+
+    data = await saverapi.youtube_file_id(
+        url, fmt, settings.bot_username, max_wait=settings.youtube_file_id_wait
+    )
+    if not data:
+        return None
+    try:
+        await _send_file_id(message, data, fmt, lang)
+    except TelegramBadRequest as e:
+        logger.warning("file_id from API rejected by Telegram: {}", e)
+        return None
+    await _remember_file_id(redis, video_id, fmt, data)
+    return data
 
 
 def _format_duration(seconds: int | None) -> str:
@@ -104,6 +205,7 @@ async def on_yt_download(
     saverapi: SaverAPI,
     downloader: StreamDownloader,
     session: AsyncSession,
+    redis: Redis,
     bot,
     **_,
 ) -> None:
@@ -121,6 +223,25 @@ async def on_yt_download(
     dl_repo = DownloadRepository(session)
     file_path = None
     try:
+        # 1) Tez yo'l: tayyor Telegram file_id (yuklash ham, qayta yuklash ham yo'q).
+        sent = await _try_file_id(call.message, saverapi, redis, url, video_id, fmt, lang)
+        if sent:
+            try:
+                await status_msg.delete()
+            except Exception:  # noqa: BLE001
+                pass
+            await dl_repo.log(
+                user.id,
+                hosting="youtube",
+                url=url,
+                media_type="audio" if fmt == "mp3" else "video",
+                quality=fmt,
+                file_size=sent.get("size"),
+                status=DownloadStatus.SUCCESS,
+            )
+            return
+
+        # 2) Oddiy yo'l: havolani olib, serverga yuklab, Telegramga qayta yuklash.
         try:
             data = await saverapi.youtube_download(url=url, fmt=api_fmt)
         except SaverAPIError as e:
@@ -155,15 +276,7 @@ async def on_yt_download(
 
         await status_msg.edit_text(i18n.t(lang, "downloader.uploading"))
 
-        caption = i18n.t(
-            lang,
-            "downloader.success_caption",
-            title=safe_html(truncate(title, 120)),
-            author=safe_html(author),
-            hosting="YouTube",
-        )
-        if settings.bot_username:
-            caption += f"\n<i>{i18n.t(lang, 'downloader.downloaded_via', bot=settings.bot_username)}</i>"
+        caption = _caption(lang, title, author)
 
         if fmt == "mp3":
             await call.message.answer_audio(

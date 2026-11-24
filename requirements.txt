@@ -1,5 +1,6 @@
 aiogram==3.13.1
 aiohttp==3.10.10
+saverapi-client[async]==2.0.2
 aiofiles==24.1.0
 SQLAlchemy[asyncio]==2.0.36
 asyncpg==0.30.0
@@ -14,4 +15,3 @@ ujson==5.10.0
 APScheduler==3.10.4
 cachetools==7.1.4
 pytz==2024.2
-tenacity==9.0.0

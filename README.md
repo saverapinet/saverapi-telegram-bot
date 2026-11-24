@@ -53,6 +53,7 @@ It downloads **videos, photos, reels, stories, albums, music and audio** from **
 ## ✨ Features
 
 - 🎬 **YouTube** — `144p / 240p / 360p / 480p / 720p / 1080p` video **+ MP3 audio**
+- ⚡ **Instant YouTube delivery via Telegram `file_id`** — the API hands the bot a ready `file_id`, so nothing is downloaded to your server or re-uploaded; repeat requests are served from a Redis cache with **zero API calls**
 - 📸 **Instagram** — post · reel · story · **album** (sent as a Telegram media group)
 - 🎵 **TikTok**, **Twitter/X**, **Facebook**, **Pinterest**, **Likee**, **Reddit**, **Threads**, **Snapchat**, **VK**, **SoundCloud**, **Dailymotion**, **Twitch**, **LinkedIn**, **Tumblr**, **OK.ru**, **Bilibili**, **Rumble**, **Vimeo**, **9GAG**, **Kuaishou** …
 - 🎶 `/top` — **Shazam country charts** (30+ countries, 10-per-page pagination, one-tap MP3 download)
@@ -70,7 +71,8 @@ It downloads **videos, photos, reels, stories, albums, music and audio** from **
 - 🐳 **One-command Docker Compose** deploy
 - 📈 **Anti-flood throttling** (atomic Redis SETNX-based)
 - 🪵 Loguru with file rotation and separate error log
-- 🧪 **CI** on every push (byte-compile + locale parity check)
+- 📦 Built on the official **[`saverapi-client`](https://pypi.org/project/saverapi-client/)** Python SDK ([source](https://github.com/saverapinet/saverapi-python))
+- 🧪 **CI** on every push (byte-compile + unit tests + locale parity check)
 
 ---
 
@@ -82,10 +84,32 @@ This bot is a thin, beautiful client on top of **[saverapi.net](https://saverapi
 |---|---|---|
 | `GET /api/youtube-info-v2` | YouTube info + available formats | `url` |
 | `GET /api/youtube-api` | YouTube direct download | `url`, `farmat` ∈ `1080\|720\|480\|360\|240\|144\|mp3` |
+| `GET /api/youtube-telegram-base` | YouTube as a ready Telegram `file_id` for your bot | `url`, `farmat`, `bot_username` |
 | `GET /api/all-in-one-downloader-api` | Universal (IG / TT / X / FB / …) | `url` |
 | `GET /api/shazam-music-top` | Shazam country chart | `country` (e.g. `uz`, `us`, `ru`) |
 
 All calls authenticated with `x-api-key`. **Grab a key on [saverapi.net](https://saverapi.net).**
+
+The bot talks to the API through the official SDK — the same calls in your own code:
+
+```python
+from saverapi import AsyncSaverAPI          # pip install "saverapi-client[async]"
+
+async with AsyncSaverAPI(api_key="YOUR_API_KEY") as api:
+    res = await api.youtube_telegram("https://youtu.be/OORSiK8ScTI", "720", bot_username="@MyBot")
+    await bot.send_video(chat_id, res["file_id"])   # no download, no re-upload
+```
+
+Node.js / TypeScript: [`npm install saverapi`](https://www.npmjs.com/package/saverapi).
+
+### ⚡ How `file_id` delivery works
+
+1. Set `BOT_USERNAME` in `.env` (and keep `YOUTUBE_FILE_ID=true`, the default).
+2. On a YouTube request the bot asks the API for a `file_id` valid for **your** bot and sends it straight away.
+3. The `file_id` is cached in Redis for 30 days — the next user asking for the same video and quality gets it instantly, without spending an API call.
+4. If a `file_id` is not ready within `YOUTUBE_FILE_ID_WAIT` seconds (or the API returns an error), the bot falls back to the classic download-and-upload path automatically.
+
+While the API delivers a file, your bot may receive media-only service messages; the bot ignores them. Set `YOUTUBE_FILE_ID=false` to always use the classic path.
 
 ---
 

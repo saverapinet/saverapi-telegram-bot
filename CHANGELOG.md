@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] — 2026-11-24
+
+### Added
+
+- **YouTube via Telegram `file_id`** (`/api/youtube-telegram-base`): the bot
+  sends a ready `file_id` instead of downloading and re-uploading the file.
+  Enabled by default when `BOT_USERNAME` is set; `YOUTUBE_FILE_ID=false`
+  switches it off. Falls back to the classic path automatically.
+- Redis cache of `file_id`s (30 days): repeat requests cost no API call.
+- Media-only service messages that arrive during `file_id` delivery are ignored.
+- Unit tests (`tests/`), run in CI.
+
+### Changed
+
+- The hand-written API client is replaced by the official
+  [`saverapi-client`](https://pypi.org/project/saverapi-client/) SDK
+  (retries, typed errors). `tenacity` is no longer a dependency.
+
 ## [1.0.0] — 2026-05-27
 
 ### Added

@@ -21,6 +21,10 @@ jobs:
       - name: Byte-compile (catch syntax/import errors)
         run: |
           python -m compileall -q bot
+      - name: Unit tests
+        run: |
+          pip install pytest
+          pytest -q tests
       - name: Locale parity
         run: |
           python - <<'PY'

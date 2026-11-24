@@ -16,6 +16,7 @@ from bot.loader import build_bot, build_dispatcher, build_redis
 from bot.middlewares import (
     DbSessionMiddleware,
     I18nMiddleware,
+    ServiceMediaMiddleware,
     SubscriptionMiddleware,
     ThrottlingMiddleware,
     UserMiddleware,
@@ -35,7 +36,9 @@ async def set_commands(bot: Bot) -> None:
 
 
 def register_middlewares(dp: Dispatcher, redis) -> None:
-    # Order is important: db -> user -> i18n -> throttling -> subscription
+    # Order is important: service media -> db -> user -> i18n -> throttling -> subscription
+    if settings.youtube_file_id and settings.bot_username:
+        dp.update.middleware(ServiceMediaMiddleware())
     dp.update.middleware(DbSessionMiddleware(async_session_maker))
     dp.update.middleware(UserMiddleware())
     dp.update.middleware(I18nMiddleware())

@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     # ---------- SaverAPI ----------
     saverapi_base_url: str = Field("https://saverapi.net", alias="SAVERAPI_BASE_URL")
     saverapi_key: str = Field(..., alias="SAVERAPI_KEY")
+    # YouTube: faylni qayta yuklamasdan, tayyor Telegram file_id orqali yuborish.
+    # BOT_USERNAME to'ldirilgan bo'lishi shart.
+    youtube_file_id: bool = Field(True, alias="YOUTUBE_FILE_ID")
+    youtube_file_id_wait: int = Field(120, alias="YOUTUBE_FILE_ID_WAIT")
 
     # ---------- Postgres ----------
     postgres_host: str = Field("localhost", alias="POSTGRES_HOST")

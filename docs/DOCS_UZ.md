@@ -77,13 +77,15 @@ cp .env.example .env
 | Kalit | Majburiy | Tavsif |
 |---|---|---|
 | `BOT_TOKEN` | ✅ | BotFather bergan token |
-| `BOT_USERNAME` | ◯ | `@` siz. Caption'da "via @sizning_bot" sifatida ishlatiladi |
+| `BOT_USERNAME` | ◯ | `@` siz. Caption'da "via @sizning_bot" sifatida ishlatiladi; `file_id` rejimi uchun shart |
 | `USE_LOCAL_API` | ◯ | Local Bot API'ni yoqish uchun `true` (2 GB) |
 | `LOCAL_API_URL` | ◯ | Masalan, `http://127.0.0.1:8081` |
 | `LOCAL_API_FILES_DIR` | ◯ | Local API fayllarni saqlovchi katalog |
 | `ADMIN_IDS` | ✅ | Birinchi adminlar Telegram ID'lari, vergul bilan |
 | `SAVERAPI_BASE_URL` | ◯ | Default `https://saverapi.net` |
 | `SAVERAPI_KEY` | ✅ | saverapi.net'dan olingan kalit |
+| `YOUTUBE_FILE_ID` | ◯ | `true` (standart): YouTube tayyor Telegram `file_id` orqali yuboriladi — yuklash/qayta yuklash yo'q. `BOT_USERNAME` kerak. `false`: eski usul |
+| `YOUTUBE_FILE_ID_WAIT` | ◯ | `file_id` ni necha soniya kutish, keyin eski usulga o'tadi (standart `120`) |
 | `POSTGRES_*` | ✅ | DB ulanishi |
 | `REDIS_*` | ✅ | Redis ulanishi |
 | `DEFAULT_LANGUAGE` | ◯ | `uz` / `ru` / `en` (default `uz`) |
