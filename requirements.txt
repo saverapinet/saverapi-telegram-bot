@@ -1,4 +1,4 @@
-aiogram==3.13.1
+aiogram==3.28.2
 aiohttp==3.10.10
 saverapi-client[async]==2.0.2
 aiofiles==24.1.0
